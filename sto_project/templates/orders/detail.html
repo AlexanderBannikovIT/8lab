@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Заказ #{{ order.id }}{% endblock %}
+{% block content %}
+<h1>Заказ #{{ order.id }}</h1>
+<p>Статус: {{ order.get_status_display }}</p>
+<p>Создан: {{ order.created_at }}</p>
+<h3>Услуги</h3>
+<ul>
+  {% for item in order.items.all %}
+    <li>{{ item.service.name }} — {{ item.quantity }} × {{ item.price }} ₽</li>
+  {% endfor %}
+</ul>
+<p><strong>Итого: {{ order.total }} ₽</strong></p>
+{% endblock %}

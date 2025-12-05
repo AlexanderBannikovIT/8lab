@@ -1,0 +1,43 @@
+{% load static %}
+
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>СТО — {% block title %}{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="{% url 'services:list' %}">СТО</a>
+      <nav class="main-nav">
+        <a href="{% url 'services:list' %}">Услуги</a>
+        <a href="{% url 'orders:cart_detail' %}">Корзина</a>
+        {% if user.is_authenticated %}
+          <span class="muted">{{ user.username }}</span>
+          <form method="post" action="{% url 'logout' %}" style="display:inline">
+    {% csrf_token %}
+    <button type="submit" class="btn-logout">Выйти</button>
+</form>
+
+        {% else %}
+          <a href="{% url 'login' %}">Войти</a>
+          <a href="{% url 'register' %}">Регистрация</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2025 СТО — учебный проект</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}{{ service.name }}{% endblock %}
+{% block content %}
+<a href="{% url 'services:list' %}">← Назад к услугам</a>
+<div class="card" style="margin-top:12px">
+  <h3>{{ service.name }}</h3>
+  <p>{{ service.description }}</p>
+  <div class="price">{{ service.price }} ₽</div>
+  <form action="{% url 'orders:cart_add' service.pk %}" method="post">
+    {% csrf_token %}
+    <button class="btn" type="submit">Добавить в корзину</button>
+  </form>
+</div>
+{% endblock %}

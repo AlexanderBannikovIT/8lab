@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+<h1>Вход</h1>
+<form method="post">
+  {% csrf_token %}
+  <div class="form-row"><label>Имя пользователя</label><input type="text" name="username"></div>
+  <div class="form-row"><label>Пароль</label><input type="password" name="password"></div>
+  <div class="form-actions"><button class="btn" type="submit">Войти</button></div>
+</form>
+{% endblock %}

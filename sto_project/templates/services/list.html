@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Услуги{% endblock %}
+{% block content %}
+<h1>Услуги</h1>
+<div class="card-grid">
+  {% for s in services %}
+  <div class="card">
+    <h3>{{ s.name }}</h3>
+    <p>{{ s.description|truncatechars:120 }}</p>
+    <div class="price">{{ s.price }} ₽</div>
+    <div>
+      <a class="btn" href="{% url 'services:detail' s.pk %}">Подробнее</a>
+      <form action="{% url 'orders:cart_add' s.pk %}" method="post" style="display:inline;">
+        {% csrf_token %}
+        <button class="btn secondary" type="submit">Добавить в корзину</button>
+      </form>
+    </div>
+  </div>
+  {% empty %}
+    <p>Услуг пока нет.</p>
+  {% endfor %}
+</div>
+{% endblock %}
